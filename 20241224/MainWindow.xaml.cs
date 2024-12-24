@@ -1,17 +1,10 @@
-﻿using System.Text;
+﻿using System.Net.Http;
+using System.Security.Policy;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace _20241224
 {
-    // <summary>
+    /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
     public partial class MainWindow : Window
@@ -26,6 +19,30 @@ namespace _20241224
         private async void GetAQIButton_Click(object sender, RoutedEventArgs e)
         {
             ContentTextBox.Text = "抓取資料中...";
+
+            string data = await FetchContentAsync(defaultURL);
+            ContentTextBox.Text = data;
+
+        }
+
+        private async Task<string> FetchContentAsync(string url)
+        {
+            using (var client = new HttpClient())
+            {
+                client.Timeout = TimeSpan.FromSeconds(100);
+                try
+                {
+                    HttpResponseMessage response = await client.GetAsync(url);
+                    response.EnsureSuccessStatusCode();
+                    string responseBody = await response.Content.ReadAsStringAsync();
+                    return responseBody;
+                }
+                catch (HttpRequestException e)
+                {
+                    MessageBox.Show($"Request exception: {e.Message}");
+                    return null;
+                }
+            }
         }
     }
 }
