@@ -1,4 +1,4 @@
-﻿namespace _2024_WpfApp7
+﻿namespace _20241224
 {
     public class Extras
     {
