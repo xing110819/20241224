@@ -1,5 +1,4 @@
-﻿using _20241224;
-using LiveCharts;
+﻿using LiveCharts;
 using LiveCharts.Wpf;
 using System.Net.Http;
 using System.Text.Json;
